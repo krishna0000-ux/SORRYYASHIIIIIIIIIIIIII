@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Really Sorry</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffc0cb,#ffb6c1,#ffd6e8);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    width:460px;
+    position:relative;
+}
+
+.banner{
+    background:#ff3d7f;
+    color:white;
+    font-weight:bold;
+    padding:12px 30px;
+    border-radius:12px;
+    display:inline-block;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.panda{
+    width:230px;
+    margin:10px 0;
+    border-radius:12px;
+}
+
+h1{
+    color:#ff3d7f;
+}
+
+p{
+    color:#444;
+    line-height:1.6;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.accept{
+    background:#ff3d7f;
+    color:white;
+}
+
+.accept:hover{
+    background:#ff1f6a;
+}
+
+.deny{
+    background:#888;
+    color:white;
+    position:absolute;
+}
+
+.page2{
+    display:none;
+}
+
+/* Floating hearts */
+
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 3s linear forwards;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-600px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+
+<div class="banner">I’m Really Sorry 🥺</div>
+
+<img class="panda"
+src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<h1>Please Forgive Me</h1>
+
+<p>
+I know I may have hurt you and that was never my intention.
+I'm not here to make excuses.
+I just truly wanted to say that I'm sorry my cutiepie.
+You are the only one I care about,
+and I regret the moment where I made things huggofy the things with my silly 
+errors and mistakes. I love you and you are the best and the prretiest.
+kya hota hai mere bolne se ki tu ye hai tu vo hai at last tu hi to vo hai
+jo mujhe chahiye so that means ki tu best hai and you are best 
+despite of any validation.
+Please last time maaff krde ab se ek spelling ko jitne 
+usmai words honge utni baar check krunga ab se koi harkat nhi 
+hogi. Bss iss baar maaf krde plzzzzzzzzzzzzzz.................
+🥺🥹😭😭😭👉🏻👈🏻🤌🏻
+</p>
+
+<button class="accept" onclick="accepted()">Sorry Accepted</button>
+<button class="deny" id="denyBtn">Denied</button>
+
+</div>
+
+
+
+<div class="container page2" id="page2">
+
+<div class="banner">Thank You 🤍</div>
+
+<!-- Cute couple vibe panda -->
+<img class="panda"
+src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaW9iZXU0Z2U1Nm0zZmU4c3BrcWc3cHc0Y3Z4c2h3aTVqMGF2b3JpdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l2R0aKwejYr8ycKAg/giphy.gif">
+
+<h1>You Just Made My Day 💕</h1>
+
+<p>
+Thank you for giving me a chance to make things right.
+I promise I just want to make you smile again.
+</p>
+
+<p>
+Would you allow me to take you out for a simple day out?
+Nothing fancy — just good conversations,
+good coffee, and a chance for me to make up
+for my mistake.
+</p>
+
+</div>
+
+
+
+<script>
+
+/* moving deny button */
+
+const denyBtn = document.getElementById("denyBtn");
+
+denyBtn.addEventListener("mouseover", function(){
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    denyBtn.style.left = x + "px";
+    denyBtn.style.top = y + "px";
+
+});
+
+
+/* accepted button */
+
+function accepted(){
+
+    createHearts();
+
+    setTimeout(()=>{
+        document.getElementById("page1").style.display="none";
+        document.getElementById("page2").style.display="block";
+    },800);
+}
+
+
+/* heart animation */
+
+function createHearts(){
+
+    for(let i=0;i<25;i++){
+
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top=Math.random()*100+"vh";
+
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
